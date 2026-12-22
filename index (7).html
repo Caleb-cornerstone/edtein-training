@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private AI Training for You and Your Family</title>
+<meta name="description" content="Book a private, live AI training session for yourself and your family.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#111111;--ink:#1A1A1A;--mist:#F5F5F3;--paper:#FFFFFF;--signal:#E10600;--teal:#C40500;--line:#DDDDDD;--err:#B3261E}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px;overflow-x:hidden}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{font-family:'Bricolage Grotesque';font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}.brand img{height:38px;width:auto}.brand .wm{letter-spacing:.02em}.brand .wm b{color:var(--signal)}
+.btn{display:inline-block;background:var(--signal);color:#fff;font-weight:600;border:0;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer;text-decoration:none;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.ghost{background:transparent;border:1.5px solid var(--navy);color:var(--navy)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* hero */
+.hero{background:#0A0A0A;color:#fff;position:relative;overflow:hidden;padding-bottom:70px}.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 400px at 85% 10%,#E1060055,transparent 70%),radial-gradient(500px 360px at 5% 90%,#E1060033,transparent 70%);animation:glow 9s ease-in-out infinite alternate}.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:56px 56px;animation:grid 14s linear infinite;mask-image:linear-gradient(#000,transparent 90%)}@keyframes glow{to{transform:translate(-3%,4%) scale(1.15)}}@keyframes grid{to{background-position:56px 56px}}.hero .wrap{position:relative;z-index:2}
+.hero nav a.btn{padding:10px 22px}.logo{display:flex;align-items:center;height:60px;color:#fff}.logo img{height:60px;width:auto;display:block}.logo .wm{font-size:22px}
+.hero h1{font-size:clamp(42px,7.4vw,92px);font-weight:800;margin:44px 0 20px;max-width:12ch;color:#fff}.hero h1 u{text-decoration:none;box-shadow:inset 0 -.14em var(--signal)}
+.hero p.lead{font-size:20px;max-width:46ch;color:#d4d4d4;margin-bottom:26px}
+.prompt{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-left:5px solid var(--signal);border-radius:16px;padding:16px 18px;max-width:520px;margin-bottom:26px;box-shadow:0 18px 44px #000000aa}
+.prompt small{color:#6B7690;font-size:13px;display:block;margin-bottom:6px}
+.prompt .typed{font-weight:500;min-height:3.2em}
+.prompt .typed::after{content:"";display:inline-block;width:2px;height:1.1em;background:var(--teal);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.reply{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);color:var(--teal);font-size:15px;opacity:0;transition:opacity .5s}
+.reply.on{opacity:1}
+
+section{padding:80px 0;position:relative;z-index:1}
+.ico{position:absolute;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;animation:drift var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes drift{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+#heroBg{position:absolute;inset:0;z-index:1;pointer-events:none;transition:transform .3s ease-out}
+#pageBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#pageBg .ico{color:#E10600;opacity:.11;bottom:0;animation:rise var(--d) linear var(--dl) infinite}
+@keyframes rise{from{transform:translateY(20vh) rotate(0)}to{transform:translateY(-115vh) rotate(var(--r))}}
+.band{background:var(--signal);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;position:relative;z-index:1;font-family:'Bricolage Grotesque';font-weight:700;font-size:20px}
+.band .track{display:inline-block;animation:slide 32s linear infinite}.band span{margin:0 26px}.band i{font-style:normal;opacity:.6}
+@keyframes slide{to{transform:translateX(-50%)}}
+.plan{background:#0A0A0A;color:#fff}
+.plan .facts div{background:#161616;border-color:#2c2c2c;border-top-color:var(--signal);transition:transform .2s,border-color .2s}
+.plan .facts div:hover{transform:translateY(-6px);border-color:var(--signal)}
+.plan .facts p{color:#bdbdbd}
+.get{background:transparent}
+.story h2{font-size:clamp(34px,5vw,56px)}
+.pillars div{border-top-color:var(--signal)}
+.contact{background:#0A0A0A;color:#fff}.contact .btn.dark{background:var(--signal);color:#fff}.contact .btn.ghost{border-color:#fff;color:#fff}.contact .btn{margin:6px}
+footer{background:#0A0A0A;color:#9a9a9a;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px}footer .logo{height:52px}footer .logo img{height:52px}
+.book{border:1.5px solid var(--line);position:relative}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.facts div{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--signal);border-radius:16px;padding:22px}
+.facts strong{font-family:'Bricolage Grotesque';font-size:26px;display:block;margin-bottom:6px}
+.facts p{font-size:15px}
+.story{display:grid;grid-template-columns:1fr 1.2fr;gap:44px;align-items:start}
+.story h2{font-size:clamp(30px,4.5vw,46px)}
+.story p+p{margin-top:14px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.pillars div{border-top:3px solid var(--signal);padding-top:12px}
+.pillars h3{font-size:20px;margin-bottom:4px}
+.pillars p{font-size:15px;color:#46526F}
+.get ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;margin-top:22px}
+.get li{padding-left:28px;position:relative}
+.get li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
+
+/* booking */
+.book{background:var(--paper);border-radius:28px;padding:34px;box-shadow:0 10px 40px #0E1A3A14}
+.book h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}
+fieldset{border:0;padding:0;margin-top:30px}
+legend{font-family:'Bricolage Grotesque';font-weight:700;font-size:21px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,textarea,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--teal);outline:none}
+.fam{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:10px;align-items:end;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.rm{background:none;border:0;font-size:22px;cursor:pointer;color:#6B7690;padding:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips input{position:absolute;opacity:0;width:0}
+.chips label{margin:0;padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-weight:500;transition:all .15s}
+.chips input:checked+label{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chips input:focus-visible+label{outline:3px solid var(--teal)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:12px}
+.slots input{position:absolute;opacity:0}
+.slots label{margin:0;text-align:center;padding:11px 6px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
+.slots input:checked+label{background:var(--signal);border-color:var(--signal);color:#fff}
+.hint{font-size:14px;color:#5A6683;margin-top:6px}
+.err{color:var(--err);font-weight:600;margin-top:14px;min-height:1.4em}
+.done{display:none;text-align:center;padding:30px 0}
+.done.on{display:block;animation:pop .5s}
+.tick{width:84px;height:84px;margin:0 auto 14px}
+.tick circle{fill:none;stroke:var(--teal);stroke-width:5;stroke-dasharray:252;stroke-dashoffset:252;animation:draw .7s forwards}
+.tick path{fill:none;stroke:var(--teal);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .5s .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done .btn{margin:6px}
+.contact{text-align:center}
+.contact h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+footer{padding:28px 0 40px;text-align:center;color:#9a9a9a;font-size:14px}
+@media(max-width:860px){.facts{grid-template-columns:1fr}}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+@media(min-width:900px){body{font-size:20px}.wrap{max-width:1240px;padding:0 36px}.hero h1{font-size:clamp(72px,8vw,120px)}.hero p.lead{font-size:26px;max-width:40ch}.prompt{max-width:640px;font-size:20px}.btn{font-size:20px;padding:18px 34px}.logo,.logo img{height:76px}.band{font-size:26px;padding:18px 0}.story{gap:70px}.story h2{font-size:clamp(48px,5vw,72px)}.pillars h3,.facts strong{font-size:32px}.pillars p,.facts p,.hint{font-size:19px}.facts div{padding:32px}.book{padding:56px}.book h2,.contact h2{font-size:56px}legend{font-size:28px}input,textarea{font-size:20px;padding:16px 18px}label{font-size:17px}.chips label{font-size:19px;padding:12px 22px}.slots{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.slots label{font-size:19px;padding:16px 8px}.plan h2,.get h2{font-size:56px!important}section{padding:110px 0}}
+@media(max-width:760px){.story,.get ul,.row,.pillars{grid-template-columns:1fr}.fam{grid-template-columns:1fr 1fr}.fam .rm{grid-column:span 2;justify-self:end}.book{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.tick circle,.tick path{stroke-dashoffset:0}}
+
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.prices div{border:1.5px solid #2c2c2c;border-radius:16px;padding:22px;background:#161616}
+.prices span{color:#bdbdbd;display:block}.prices b{display:block;font-family:'Bricolage Grotesque';font-size:46px;line-height:1.1;color:#fff}.prices small{color:#9a9a9a}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plans input{position:absolute;opacity:0}
+.plans label{margin:0;display:block;padding:16px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:all .15s}
+.plans label b{display:block;font-family:'Bricolage Grotesque';font-size:22px}.plans label small{color:#666;font-weight:400}
+.plans input:checked+label{border-color:var(--signal);background:#FFF3F2;box-shadow:0 0 0 2px var(--signal)}
+.plans input:focus-visible+label{outline:3px solid var(--teal)}
+.slots label small{font-weight:400;color:inherit;opacity:.8}
+.fam{grid-template-columns:1.2fr 1fr .8fr auto}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px;padding:18px 22px;border-radius:16px;background:#0A0A0A;color:#fff}
+.total b{font-family:'Bricolage Grotesque';font-size:30px;color:#fff}
+@media(max-width:860px){.prices{grid-template-columns:1fr}}
+@media(max-width:760px){.fam{grid-template-columns:1fr 1fr}.fam .rm{grid-column:span 2;justify-self:end}.plans{grid-template-columns:1fr}}
+.notice{display:inline-block;margin:0 0 22px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--signal);background:#E1060022;color:#fff;font-size:15px;font-weight:600}
+.book .notice{margin:14px 0 0;background:#FFF3F2;color:#B3261E}
+.slots .closed label{background:#F1F1F1;color:#888;border-style:dashed;cursor:not-allowed;text-decoration:line-through}
+.slots .closed small{text-decoration:none;display:inline-block}
+</style>
+</head>
+<body>
+<div id="pageBg" aria-hidden="true"></div>
+
+<header class="hero">
+  <div id="heroBg" aria-hidden="true"></div>
+  <div class="wrap">
+    <nav><a class="brand" href="#" aria-label="EDTEIN home"><span class="logo"><img src="images/logo.png" alt="EDTEIN logo" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><span class="wm">EDTE<b>IN</b></span></span></a><a class="btn" href="#book">Book a session</a></nav>
+    <div><h1>AI training that fits <u>your family.</u></h1>
+    <p class="lead">A private AI training for you and your family: one focused day or two. Training runs 22 to 24 December. Everyone finishes with a printed certificate.</p>
+    <div class="prompt" aria-hidden="true">
+      <small>Someone in your family might ask:</small>
+      <div class="typed" id="typed"></div>
+      <div class="reply" id="reply"></div>
+    </div>
+    <p class="notice" data-closed></p><br>
+    <a class="btn" href="#book">Book your date</a></div>
+  </div>
+</header>
+<div class="band" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section>
+  <div class="wrap">
+    <div class="story">
+      <h2>We build where education meets technology.</h2>
+      <div>
+        <p><span data-brand>EDTEIN</span> is an ecosystem built around one belief: people learn technology best when it is taught in plain language, around real needs.</p>
+        <p>We train students, teachers and schools across Nigeria on AI literacy. Now we are opening the same classroom to individuals and families who want to learn privately, at their own pace, with questions answered on the spot.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div><h3>Education</h3><p>Practical lessons designed by educators, not lectures about theory.</p></div>
+      <div><h3>Technology</h3><p>Hands-on use of today's AI tools, with safe habits from day one.</p></div>
+      <div><h3>Community</h3><p>An ecosystem of learners, schools and creators you can keep learning with.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="plan">
+  <div class="wrap">
+    <h2 style="font-size:clamp(28px,4vw,42px)">Choose your training</h2>
+    <div class="facts">
+      <div><strong>1 day</strong><p>Four hours of focused training. Our recommended option, and 23 December is our most open date.</p></div>
+      <div><strong>2 days</strong><p>Two sessions of 2 hours each, across two days. Choose 22 and 23, or 23 and 24 December.</p></div>
+      <div><strong>Printed certificate</strong><p>Everyone who completes the training receives a physical EDTEIN certificate.</p></div>
+    </div>
+    <div class="prices">
+      <div><span>Adults</span><b data-adult></b><small>per person, for the whole training</small></div>
+      <div><span>Students, 12 and above</span><b data-child></b><small>per person, for the whole training</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="story">
+      <h2>Why private?</h2>
+      <div>
+        <p>Because it is just your family, we can give each person real attention. No crowd, no rushing past questions.</p>
+        <p>That is also why students from age 12 upward pay less: with a small group, we can concentrate on them properly and teach at their level.</p>
+      </div>
+    </div>
+    <div class="pillars">
+      <div><h3>Only your family</h3><p>Everyone learns together, at a pace that suits you.</p></div>
+      <div><h3>Built around you</h3><p>You tell us your work and goals, and we shape the session around them.</p></div>
+      <div><h3>Hands-on</h3><p>You practise with real AI tools on your own devices.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="get">
+  <div class="wrap">
+    <h2 style="font-size:clamp(28px,4vw,40px)">What your session covers</h2>
+    <ul>
+      <li>How AI works, in simple terms</li>
+      <li>Writing good prompts that get useful answers</li>
+      <li>AI for work: emails, reports, research, planning</li>
+      <li>AI for learning and general knowledge</li>
+      <li>AI for creating: writing, design, ideas</li>
+      <li>Using AI safely, and spotting wrong answers</li>
+    </ul>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="book">
+      <div id="formView">
+        <h2>Book your private session</h2>
+        <p class="hint" style="font-size:16px">Takes about three minutes. You will get a calendar invite for each day.</p>
+        <form id="f" novalidate>
+          <fieldset>
+            <legend>About you</legend>
+            <div class="row">
+              <div><label for="name">Full name</label><input id="name" required autocomplete="name"></div>
+              <div><label for="email">Gmail address</label><input id="email" type="email" required autocomplete="email" placeholder="you@gmail.com"></div>
+            </div>
+            <div style="margin-top:14px"><label for="phone">WhatsApp number</label><input id="phone" type="tel" autocomplete="tel"></div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Pick your training</legend>
+            <div class="plans">
+              <span><input type="radio" name="plan" id="p1" value="one" checked><label for="p1"><b>1 day</b><small>4 hours. Recommended</small></label></span>
+              <span><input type="radio" name="plan" id="p2" value="two"><label for="p2"><b>2 days</b><small>Two sessions</small></label></span>
+            </div>
+            <label style="margin-top:20px">Date (training runs 22 to 24 December)</label>
+            <div class="slots" id="dates" role="radiogroup" aria-label="Date"></div>
+            <p class="notice" data-closed></p>
+            <label style="margin-top:20px">Start time</label>
+            <div class="slots" id="slots" role="radiogroup" aria-label="Start time"></div>
+            <p class="hint" id="timeHint"></p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Who is attending?</legend>
+            <p class="hint" style="margin:0 0 10px">You are counted as the first adult. Add everyone else below. Students must be 12 or older.</p>
+            <div id="famList"></div>
+            <button type="button" class="btn ghost" id="addFam" style="padding:10px 20px">Add a person</button>
+            <p class="hint">Everyone listed receives a certificate, so please spell names as they should appear.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>What should we focus on?</legend>
+            <label for="field">Your work or field</label>
+            <input id="field" placeholder="For example: teaching, farming, banking, student">
+            <label style="margin-top:16px">Where do you want AI to help?</label>
+            <div class="chips" id="chips"></div>
+            <div style="margin-top:16px"><label for="learn">What do you most want to learn about AI?</label>
+            <textarea id="learn" rows="3" placeholder="For example: how to write better prompts, how to check if an answer is right."></textarea></div>
+            <div style="margin-top:16px"><label for="create">What do you want to create or achieve with AI in the next year?</label>
+            <textarea id="create" rows="3" placeholder="For example: launch an online shop, write a book, help my children with school."></textarea></div>
+          </fieldset>
+
+          <div class="total" id="total"></div>
+          <p class="err" id="err" role="alert"></p>
+          <a class="btn ghost" id="waFallback" target="_blank" rel="noopener" style="display:none;margin-bottom:14px">Send my booking details on WhatsApp</a>
+          <button class="btn dark" id="go" type="submit">Book my session</button>
+        </form>
+      </div>
+
+      <div class="done" id="doneView">
+        <svg class="tick" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40"/><path d="M26 44l11 11 22-24"/></svg>
+        <h2>You have successfully booked a session.</h2>
+        <p id="doneMsg" style="max-width:46ch;margin:10px auto 18px"></p>
+        <a class="btn" id="gcal" target="_blank" rel="noopener">Add Day 1 to Google Calendar</a>
+        <a class="btn" id="gcal2" target="_blank" rel="noopener">Add Day 2</a>
+        <a class="btn ghost" id="ics">Download .ics file</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <h2>Questions before you book?</h2>
+    <p style="margin-bottom:22px">Talk to us directly. We reply quickly.</p>
+    <a class="btn dark" id="wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <a class="btn ghost" id="mail">Send an email</a>
+  </div>
+</section>
+<footer><span class="logo"><img src="images/logo.png" alt="" onload="this.nextElementSibling.style.display='none'" onerror="this.remove()"><span class="wm">EDTE<b>IN</b></span></span><span>&copy; <span id="yr"></span> <span data-brand>EDTEIN</span>. Education and technology, together.</span></footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+const CONFIG = {
+  brand: "EDTEIN",
+  whatsapp: "2340000000000",        // international format, no +
+  email: "hello@example.com",
+  prices: { adult: 5000, student: 3000 },   // per person, for the whole training
+  oneDay: { hours: 4, lastStart: "13:00" },  // ends by 5:00 PM
+  twoDay: { hours: 2, lastStart: "15:00" },  // per day, ends by 5:00 PM
+  dates: ["2026-12-22", "2026-12-23", "2026-12-24"],
+  recommended: "2026-12-23",
+  closed: { from: "2026-12-25", to: "2027-01-05", short: "25 Dec to 5 Jan", long: "25 December to 5 January" }  // closed for private bookings
+};
+/* ====================== */
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll("[data-brand]").forEach(e => e.textContent = CONFIG.brand);
+$("#yr").textContent = new Date().getFullYear();
+$("#wa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hello, I have a question about the private AI training.")}`;
+$("#mail").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Private AI training enquiry")}`;
+
+/* Hero typing moment: runs once, then rests on the last line */
+const prompts = [
+  ["Help me write a proposal for my new client.", "Done. Here is a clear first draft you can edit."],
+  ["Explain photosynthesis to my 10-year-old.", "Think of a leaf as a tiny kitchen cooking with sunlight."],
+  ["Plan a week of meals on a small budget.", "Here is a 7-day plan with one shopping list."]
+];
+const typed = $("#typed"), reply = $("#reply");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(async function run(){
+  if (still){ typed.textContent = prompts[0][0]; reply.textContent = prompts[0][1]; reply.classList.add("on"); return; }
+  for (const [q, a] of prompts){
+    typed.textContent = ""; reply.classList.remove("on"); reply.textContent = a;
+    for (const ch of q){ typed.textContent += ch; await new Promise(r => setTimeout(r, 34)); }
+    await new Promise(r => setTimeout(r, 300)); reply.classList.add("on");
+    await new Promise(r => setTimeout(r, 2600));
+  }
+  run();
+})();
+
+/* Tech icons in motion */
+const IC = ['<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>','<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/>','<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>','<path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/>','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>','<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19" r="1"/>','<path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>','<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 002 2h13"/>','<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v2M15 13v2"/><circle cx="12" cy="3" r="1"/>','<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>','<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>','<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>','<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>','<path d="M4 20l1-5L16 4l4 4L9 19z"/>','<path d="M5 3l14 7-6 2-2 6z"/>'];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function icons(el, n, hero){
+  for (let i = 0; i < n; i++){
+    const sz = hero ? 30 + rnd()*44 : 36 + rnd()*40;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 24 24"); svg.setAttribute("class","ico"); svg.innerHTML = IC[i % IC.length];
+    const st = svg.style; st.width = st.height = sz + "px"; st.left = (rnd()*96) + "%";
+    if (hero){ st.top = (rnd()*92) + "%"; st.color = i % 3 ? "#ffffff" : "#E10600"; st.opacity = i % 3 ? .22 : .55; st.setProperty("--dx",(rnd()*60-30)+"px"); st.setProperty("--dy",(rnd()*70-35)+"px"); st.setProperty("--r",(rnd()*60-30)+"deg"); st.setProperty("--d",(5+rnd()*6)+"s"); st.setProperty("--dl",(-rnd()*8)+"s"); }
+    else { st.setProperty("--r",(rnd()*240-120)+"deg"); st.setProperty("--d",(22+rnd()*24)+"s"); st.setProperty("--dl",(-rnd()*40)+"s"); }
+    el.appendChild(svg);
+  }
+}
+icons($("#heroBg"), 26, true); icons($("#pageBg"), 16, false);
+if (!still) document.querySelector(".hero").addEventListener("pointermove", e => { const r = e.currentTarget.getBoundingClientRect(); $("#heroBg").style.transform = `translate(${(e.clientX-r.left-r.width/2)/-40}px,${(e.clientY-r.top-r.height/2)/-40}px)`; });
+const words = ["AI literacy","Prompting","Smart research","Creating with AI","Safe AI habits","Family learning","Study help","Work faster"];
+$("#track").innerHTML = [...words,...words].map(w => `<span>${w}</span><span><i>&#9679;</i></span>`).join("").repeat(2);
+
+/* Interests */
+const goals = ["My job or business","Studying and school","General knowledge","Creating content","Writing and emails","Research","Helping my children learn","Staying safe online"];
+$("#chips").innerHTML = goals.map((g,i)=>`<span><input type="checkbox" id="g${i}" value="${g}"><label for="g${i}">${g}</label></span>`).join("");
+document.querySelectorAll("[data-closed]").forEach(e => e.textContent = `Closed for private bookings from ${CONFIG.closed.long}.`);
+const naira = n => "\u20A6" + n.toLocaleString("en-NG");
+document.querySelectorAll("[data-adult]").forEach(e => e.textContent = naira(CONFIG.prices.adult));
+document.querySelectorAll("[data-child]").forEach(e => e.textContent = naira(CONFIG.prices.student));
+
+const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+const hhmm = m => `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+const fmt = t => { const [h,m] = t.split(":").map(Number); return `${h%12||12}:${String(m).padStart(2,"0")} ${h<12?"AM":"PM"}`; };
+const dl = d => new Date(d+"T12:00:00+01:00").toLocaleDateString("en-NG",{weekday:"short",day:"numeric",month:"short",timeZone:"Africa/Lagos"});
+const planVal = () => document.querySelector("input[name=plan]:checked").value;
+const planCfg = () => planVal() === "one" ? CONFIG.oneDay : CONFIG.twoDay;
+
+function render(){
+  const one = planVal() === "one", c = planCfg(), D = CONFIG.dates;
+  const opts = one ? D.map(d => [d]) : [[D[0],D[1]],[D[1],D[2]]];
+  $("#dates").innerHTML = opts.map((o,i)=>`<span><input type="radio" name="when" id="w${i}" value="${o.join(",")}" ${one && o[0]===CONFIG.recommended ? "checked" : ""}><label for="w${i}">${o.map(dl).join(" + ")}${one && o[0]===CONFIG.recommended ? "<br><small>Recommended</small>" : ""}</label></span>`).join("") + `<span class="closed"><label aria-disabled="true">${CONFIG.closed.short}<br><small>Closed</small></label></span>`;
+  const keep = (document.querySelector("input[name=slot]:checked")||{}).value;
+  const times = []; for (let m = 600; m <= toMin(c.lastStart); m += 30) times.push(hhmm(m));
+  $("#slots").innerHTML = times.map((t,i)=>`<span><input type="radio" name="slot" id="s${i}" value="${t}" ${t===keep?"checked":""}><label for="s${i}">${fmt(t)}<br><small>to ${fmt(hhmm(toMin(t)+c.hours*60))}</small></label></span>`).join("");
+  $("#timeHint").textContent = `${one ? "The training" : "Each day"} runs ${c.hours} hours. Times are West Africa Time (Lagos).`;
+  total();
+}
+function total(){
+  let a = 1, k = 0;
+  document.querySelectorAll(".fam").forEach(r => { if (!r.querySelector(".fn").value.trim()) return; r.querySelector(".ft").value === "student" ? k++ : a++; });
+  const amt = a*CONFIG.prices.adult + k*CONFIG.prices.student;
+  $("#total").innerHTML = `<span>${a} adult${a>1?"s":""}${k?`, ${k} student${k>1?"s":""}`:""}</span><b>${naira(amt)}</b>`;
+  return amt;
+}
+document.querySelectorAll("input[name=plan]").forEach(i => i.addEventListener("change", render));
+
+function addFam(){
+  const d = document.createElement("div"); d.className = "fam";
+  d.innerHTML = `<div><label>Name</label><input class="fn" autocomplete="off"></div><div><label>Phone (optional)</label><input class="fp" type="tel" autocomplete="off"></div><div><label>Who</label><select class="ft"><option value="adult">Adult</option><option value="student">Student (12+)</option></select></div><button type="button" class="rm" aria-label="Remove person">&times;</button>`;
+  d.querySelector(".rm").onclick = () => { d.remove(); total(); };
+  d.addEventListener("input", total); d.addEventListener("change", total);
+  $("#famList").appendChild(d);
+}
+$("#addFam").onclick = addFam;
+render();
+
+const stamp = d => d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+function span(date, time, hours){ const s = new Date(`${date}T${time}:00+01:00`); return [s, new Date(s.getTime()+hours*3600000)]; }
+
+$("#f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("#err"); err.textContent = "";
+  const name = $("#name").value.trim(), email = $("#email").value.trim(), phone = $("#phone").value.trim();
+  const when = (document.querySelector("input[name=when]:checked")||{}).value, time = (document.querySelector("input[name=slot]:checked")||{}).value;
+  if (!name) return err.textContent = "Enter your full name.";
+  if (!/^\S+@\S+\.\S+$/.test(email)) return err.textContent = "Enter a valid email address.";
+  if (!when) return err.textContent = "Choose your date.";
+  if (!time) return err.textContent = "Choose a start time.";
+  const family = [...document.querySelectorAll(".fam")].map(r => ({name:r.querySelector(".fn").value.trim(), phone:r.querySelector(".fp").value.trim(), type:r.querySelector(".ft").value})).filter(f => f.name);
+  const body = {name, email, phone, plan: planVal(), dates: when.split(","), time, family,
+    field: $("#field").value.trim(), goals: [...document.querySelectorAll("#chips input:checked")].map(i => i.value),
+    learn: $("#learn").value.trim(), create: $("#create").value.trim()};
+  const btn = $("#go"); btn.disabled = true; btn.textContent = "Booking...";
+  try {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+    const r = await fetch("/api/book", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body), signal:ctl.signal});
+    clearTimeout(timer);
+    let j = {}; try { j = await r.json(); } catch (_) { throw new Error("Booking is not switched on yet. Please tap Chat on WhatsApp below to book."); }
+    if (!r.ok) throw new Error(j.error || "Booking failed.");
+    finish(body, j);
+  } catch (ex) {
+    err.textContent = ex.name === "AbortError" ? "This is taking too long, so your booking may not have gone through. Please send your details on WhatsApp." : ex.message;
+    const msg = `Hello EDTEIN, I tried to book on the website.\nName: ${body.name}\nEmail: ${body.email}\nPhone: ${body.phone || "-"}\nTraining: ${body.plan === "one" ? "1 day" : "2 days"}\nDate(s): ${body.dates.join(" and ")}\nStart time: ${body.time}\nPeople: ${[body.name, ...body.family.map(f => f.name + " (" + f.type + ")")].join(", ")}\nWork/field: ${body.field || "-"}\nWants to learn: ${body.learn || "-"}\nWants to create: ${body.create || "-"}`;
+    const w = $("#waFallback"); w.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`; w.style.display = "inline-block";
+    btn.disabled = false; btn.textContent = "Book my session";
+  }
+});
+
+function finish(b, res){
+  const c = b.plan === "one" ? CONFIG.oneDay : CONFIG.twoDay, n = b.dates.length;
+  const days = b.dates.map((d,i) => { const [s,en] = span(d, b.time, c.hours); return {i:i+1, s, en}; });
+  const title = "EDTEIN Private AI Training";
+  const note = "Attendees: " + [b.name, ...b.family.map(f => f.name)].join(", ") + (res.meet ? `\nJoin: ${res.meet}` : "");
+  const g = d => `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(n>1 ? `${title} (Day ${d.i} of ${n})` : title)}&dates=${stamp(d.s)}/${stamp(d.en)}&details=${encodeURIComponent(note)}`;
+  $("#gcal").href = g(days[0]); $("#gcal").textContent = n>1 ? "Add Day 1 to Google Calendar" : "Add to Google Calendar";
+  if (n>1) $("#gcal2").href = g(days[1]); else $("#gcal2").style.display = "none";
+  const ev = d => ["BEGIN:VEVENT",`DTSTART:${stamp(d.s)}`,`DTEND:${stamp(d.en)}`,`SUMMARY:${n>1?`${title} (Day ${d.i} of ${n})`:title}`,"END:VEVENT"].join("\r\n");
+  $("#ics").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(["BEGIN:VCALENDAR","VERSION:2.0",...days.map(ev),"END:VCALENDAR"].join("\r\n")); $("#ics").download = "edtein-ai-training.ics";
+  const f = d => d.s.toLocaleString("en-NG",{weekday:"long",day:"numeric",month:"long",hour:"numeric",minute:"2-digit",timeZone:"Africa/Lagos"});
+  $("#doneMsg").innerHTML = `<strong>The EDTEIN team will record your appointment.</strong><br><br>` + days.map(d => `Day ${d.i}: ${f(d)}`).join("<br>") + `<br>${c.hours} hours${n>1?" each day":""}. Total: <b>${naira(res.total)}</b>.<br><br>Calendar invites were sent to ${b.email}. We will contact you with payment details, and your printed certificates are given at the end of the training.`;
+  $("#formView").style.display = "none"; $("#doneView").classList.add("on");
+  $("#book").scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
